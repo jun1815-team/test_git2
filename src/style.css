@@ -1,0 +1,369 @@
+:root {
+  font-family: 'Pretendard Variable', 'Inter', 'Noto Sans KR', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+  line-height: 1.6;
+  font-weight: 400;
+  color: #e7ebf5;
+  background-color: #05060b;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: radial-gradient(circle at top, #111829 0%, #05060b 55%);
+  min-height: 100vh;
+  color: inherit;
+}
+
+#root {
+  min-height: 100vh;
+}
+
+.page {
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 56px 24px 88px;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.hero {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.hero h1 {
+  font-size: clamp(2rem, 4vw, 2.8rem);
+  margin: 0;
+}
+
+.hero p {
+  color: #a0a7be;
+  margin: 0;
+}
+
+.pill {
+  background: rgba(120, 132, 255, 0.15);
+  border: 1px solid rgba(120, 132, 255, 0.4);
+  color: #bfc6ff;
+  font-size: 0.85rem;
+  padding: 6px 14px;
+  border-radius: 999px;
+  width: fit-content;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 24px;
+}
+
+.panel {
+  background: rgba(9, 12, 24, 0.8);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 20px;
+  padding: 24px;
+  backdrop-filter: blur(14px);
+  box-shadow: 0 20px 45px rgba(0, 0, 0, 0.45);
+}
+
+.section-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 8px;
+  margin-bottom: 20px;
+}
+
+.section-head h2 {
+  margin: 0;
+  font-size: 1.15rem;
+}
+
+.section-head span {
+  font-size: 0.9rem;
+  color: #8e96b7;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 0.95rem;
+  margin-bottom: 16px;
+  color: #cfd6ff;
+}
+
+.field input,
+.field textarea {
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 12px;
+  padding: 12px;
+  color: inherit;
+  font-size: 0.95rem;
+  font-family: inherit;
+  resize: none;
+}
+
+.field input:focus,
+.field textarea:focus {
+  outline: 2px solid rgba(120, 132, 255, 0.6);
+  border-color: transparent;
+}
+
+.preset-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 20px;
+}
+
+.chip {
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  border-radius: 999px;
+  padding: 6px 12px;
+  background: transparent;
+  color: inherit;
+  font-size: 0.85rem;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.chip.active {
+  background: rgba(120, 132, 255, 0.25);
+  border-color: rgba(120, 132, 255, 0.6);
+  color: #f6f7ff;
+}
+
+.primary {
+  width: 100%;
+  border: none;
+  border-radius: 14px;
+  padding: 14px;
+  font-size: 1rem;
+  font-weight: 600;
+  font-family: inherit;
+  background: linear-gradient(135deg, #7c6cff, #5ec7ff);
+  color: #05060b;
+  cursor: pointer;
+  transition: transform 0.15s ease, opacity 0.2s;
+}
+
+.primary:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.primary:not(:disabled):hover {
+  transform: translateY(-1px);
+}
+
+.hint {
+  font-size: 0.85rem;
+  color: #7b84a8;
+  margin-top: 10px;
+}
+
+.status-card {
+  border-radius: 18px;
+  padding: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-bottom: 20px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.status-card.pass {
+  background: rgba(70, 220, 160, 0.08);
+  border-color: rgba(70, 220, 160, 0.4);
+}
+
+.status-card.warn {
+  background: rgba(255, 179, 101, 0.08);
+  border-color: rgba(255, 179, 101, 0.4);
+}
+
+.status-badge {
+  font-size: 0.75rem;
+  letter-spacing: 0.08em;
+  display: inline-flex;
+  align-items: center;
+  width: fit-content;
+  padding: 4px 10px;
+  border-radius: 999px;
+  border: 1px solid currentColor;
+}
+
+.status-card.pass .status-badge {
+  color: #46dca0;
+}
+
+.status-card.warn .status-badge {
+  color: #ffb365;
+}
+
+.status-card time {
+  font-size: 0.85rem;
+  color: #a0a7be;
+}
+
+.status-target {
+  font-size: 0.9rem;
+  margin: 0;
+  color: #a7b0d8;
+}
+
+.status-card strong {
+  font-size: 1.05rem;
+}
+
+.status-note {
+  margin: 0;
+  color: #dbe0ff;
+}
+
+.status-footer {
+  font-size: 0.8rem;
+  color: #8b93ba;
+}
+
+.stats-row {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.stat {
+  background: rgba(255, 255, 255, 0.03);
+  border-radius: 14px;
+  padding: 14px;
+  border: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.stat-value {
+  font-size: 1.4rem;
+  font-weight: 600;
+}
+
+.stat-value.warn {
+  color: #ffb365;
+}
+
+.stat-label {
+  display: block;
+  font-size: 0.85rem;
+  color: #8e96b7;
+}
+
+.history-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.history-list li {
+  display: flex;
+  gap: 12px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.history-list li:last-child {
+  border-bottom: none;
+  padding-bottom: 0;
+}
+
+.history-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  margin-top: 8px;
+}
+
+.history-dot.pass {
+  background: #46dca0;
+  box-shadow: 0 0 10px rgba(70, 220, 160, 0.6);
+}
+
+.history-dot.warn {
+  background: #ffb365;
+  box-shadow: 0 0 10px rgba(255, 179, 101, 0.6);
+}
+
+.history-title {
+  margin: 0;
+  font-weight: 600;
+}
+
+.history-meta {
+  margin: 2px 0;
+  font-size: 0.85rem;
+  color: #8e96b7;
+}
+
+.history-note {
+  margin: 0;
+  color: #ced4ff;
+}
+
+.checklist {
+  display: grid;
+  gap: 14px;
+}
+
+.check-row {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+}
+
+.check-dot {
+  width: 14px;
+  height: 14px;
+  border-radius: 4px;
+}
+
+.check-dot.done {
+  background: #46dca0;
+  box-shadow: 0 0 8px rgba(70, 220, 160, 0.5);
+}
+
+.check-dot.pending {
+  background: #3a3f5d;
+}
+
+.check-label {
+  margin: 0;
+  font-weight: 600;
+}
+
+.check-note {
+  margin: 0;
+  font-size: 0.85rem;
+  color: #8e96b7;
+}
+
+@media (max-width: 640px) {
+  .panel {
+    padding: 20px;
+  }
+
+  .stats-row {
+    grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+  }
+}
